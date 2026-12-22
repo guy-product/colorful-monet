@@ -1,6 +1,7 @@
-"""Build terminal theme files from ../palette.json.
+"""Build terminal theme files from ../palette.json, plus the copies the setup
+guides use: ../mac/ghostty and ../windows/wmux-config.toml.
 
-Run: python -I build.py   (stdlib only)
+Run: py -I build.py   (or python3 -I build.py; stdlib only)
 """
 import json
 from pathlib import Path
@@ -38,6 +39,25 @@ def ghostty_body():
     ]
     lines += [f"palette = {i}={c}" for i, c in enumerate(ANSI)]
     return "\n".join(lines) + "\n"
+
+
+def mac_ghostty(slug):
+    """The Mac installer's copy: the same colors under the file's own header lines."""
+    path = HERE.parent / "mac" / "ghostty" / slug
+    old = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+    head = [line for line in old if line.startswith("#")]
+    head = head or [f"# {NAME}: Ghostty theme for Claude Code sessions.", "# Generated from palette.json."]
+    return "\n".join(head) + "\n" + ghostty_body()
+
+
+def wmux_scheme():
+    slots = ", ".join(f'"{c}"' for c in ANSI)
+    return (
+        f'\n[terminal.colors.schemes."{NAME}"]\n'
+        f'background = "{BG}"\nforeground = "{FG}"\ncursor = "{CURSOR}"\n'
+        f'selection-background = "{SEL_BG}"\nselection-foreground = "{SEL_FG}"\n'
+        f"palette = [{slots}]\n"
+    )
 
 
 def windows_terminal():
@@ -156,6 +176,7 @@ def use(v):
 
 
 def main():
+    wmux_config = ""
     for v in variants():
         use(v)
         slug = v["slug"]
@@ -166,6 +187,11 @@ def main():
         write(f"vscode/{slug}-settings-snippet.json", vscode())
         write(f"kitty/{slug}.conf", kitty())
         write(f"alacritty/{slug}.toml", alacritty())
+        write(f"../mac/ghostty/{slug}", mac_ghostty(slug))
+        wmux_config += wmux_scheme()
+        if slug == PAL["default"]:
+            default = NAME
+    write("../windows/wmux-config.toml", f'[terminal.colors]\ndefault = "{default}"\n' + wmux_config)
 
 
 if __name__ == "__main__":

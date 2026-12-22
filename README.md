@@ -49,5 +49,5 @@ Your terminal isn't here? [Open an issue](https://github.com/guyproductmanagemen
 ## More
 
 - The reply style the mod adds: [reply-style.md](reply-style.md)
-- Your own colors: edit `palette.json`, then run `python build.py` in `terminals/`
+- Your own colors: edit `palette.json`, then run `python3 build.py` (Windows: `py build.py`) in `terminals/`. It also updates the Mac installer's themes and `windows/wmux-config.toml`; run the installer or paste the config again to apply them
 - Remove it: `claude plugin uninstall colorful-monet`

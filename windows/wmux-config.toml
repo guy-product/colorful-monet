@@ -1,6 +1,14 @@
 [terminal.colors]
 default = "Rouen Cathedral"
 
+[terminal.colors.schemes."Neon"]
+background = "#000000"
+foreground = "#f5f5ff"
+cursor = "#ff2bd6"
+selection-background = "#3d2f63"
+selection-foreground = "#ffffff"
+palette = ["#000000", "#ff3b5c", "#39ff14", "#ffe600", "#2e9bff", "#ff2bd6", "#00f0ff", "#f2f2ff", "#3d2f63", "#ff6b85", "#8aff6b", "#fff95c", "#6cc4ff", "#ff7af0", "#6dffff", "#ffffff"]
+
 [terminal.colors.schemes."Water Lilies"]
 background = "#1a2a2f"
 foreground = "#ece8f2"
@@ -24,6 +32,14 @@ cursor = "#e5604c"
 selection-background = "#3c4636"
 selection-foreground = "#ffffff"
 palette = ["#171c16", "#ea6a55", "#a6c97f", "#e9cf7c", "#8fb2dc", "#cf98c4", "#86c2b0", "#dad5c8", "#3c4636", "#ee8676", "#c1dca2", "#f2dea3", "#afc9e8", "#e0b6d8", "#a9d6c7", "#f7f4ec"]
+
+[terminal.colors.schemes."Giverny"]
+background = "#f7f3ea"
+foreground = "#2b2a35"
+cursor = "#b5577a"
+selection-background = "#e4dcef"
+selection-foreground = "#2b2a35"
+palette = ["#2b2a35", "#b0413e", "#3f7a43", "#8a6514", "#2f5f9e", "#8d4a8e", "#2b7470", "#5d5a6b", "#e4dcef", "#9a3535", "#33683a", "#74540f", "#284f86", "#763c77", "#235f5c", "#2b2a35"]
 
 [terminal.colors.schemes."Houses of Parliament"]
 background = "#0e0d12"
@@ -57,13 +73,13 @@ selection-background = "#3b3029"
 selection-foreground = "#ffffff"
 palette = ["#14100e", "#e8806a", "#a8c98a", "#f0c26a", "#8eaedb", "#d49ac4", "#8cc4bc", "#ddd4c8", "#3b3029", "#f0a08c", "#c4dcae", "#f6d692", "#aec6e8", "#e4b8d8", "#ace0d6", "#f8f4ee"]
 
-[terminal.colors.schemes."Giverny"]
-background = "#f7f3ea"
-foreground = "#2b2a35"
-cursor = "#b5577a"
-selection-background = "#e4dcef"
-selection-foreground = "#2b2a35"
-palette = ["#2b2a35", "#b0413e", "#3f7a43", "#8a6514", "#2f5f9e", "#8d4a8e", "#2b7470", "#5d5a6b", "#e4dcef", "#9a3535", "#33683a", "#74540f", "#284f86", "#763c77", "#235f5c", "#2b2a35"]
+[terminal.colors.schemes."Rouen Cathedral"]
+background = "#24292e"
+foreground = "#f0f0f5"
+cursor = "#f07ae0"
+selection-background = "#403a63"
+selection-foreground = "#ffffff"
+palette = ["#1b1f23", "#ff6b7a", "#6ee38a", "#ffd866", "#64b5ff", "#f07ae0", "#4fe0e8", "#e6e6ee", "#403a63", "#ff8f9b", "#94f0a8", "#ffe594", "#8cc8ff", "#f6a0ec", "#85eef2", "#ffffff"]
 
 [terminal.colors.schemes."Woman with a Parasol"]
 background = "#f3f7fb"
@@ -72,14 +88,6 @@ cursor = "#2f6db0"
 selection-background = "#dbe7f5"
 selection-foreground = "#1f2a3a"
 palette = ["#1f2a3a", "#b23f45", "#3a7a3e", "#86650f", "#2a5fa8", "#86488f", "#20727a", "#596273", "#dbe7f5", "#9a3238", "#306a34", "#70540c", "#234f8f", "#713c79", "#1b6168", "#1f2a3a"]
-
-[terminal.colors.schemes."Neon"]
-background = "#000000"
-foreground = "#f5f5ff"
-cursor = "#ff2bd6"
-selection-background = "#3d2f63"
-selection-foreground = "#ffffff"
-palette = ["#000000", "#ff3b5c", "#39ff14", "#ffe600", "#2e9bff", "#ff2bd6", "#00f0ff", "#f2f2ff", "#3d2f63", "#ff6b85", "#8aff6b", "#fff95c", "#6cc4ff", "#ff7af0", "#6dffff", "#ffffff"]
 
 [terminal.colors.schemes."Neon Dim"]
 background = "#24292e"
@@ -96,11 +104,3 @@ cursor = "#d6008f"
 selection-background = "#e6dcff"
 selection-foreground = "#1a1230"
 palette = ["#1a1230", "#d0103f", "#0a8000", "#8f6800", "#0057d6", "#c2009c", "#007b88", "#5b5277", "#e6dcff", "#b8003c", "#087000", "#7a5900", "#1a3fd6", "#9c1ad6", "#006b78", "#2a2140"]
-
-[terminal.colors.schemes."Rouen Cathedral"]
-background = "#24292e"
-foreground = "#f0f0f5"
-cursor = "#f07ae0"
-selection-background = "#403a63"
-selection-foreground = "#ffffff"
-palette = ["#1b1f23", "#ff6b7a", "#6ee38a", "#ffd866", "#64b5ff", "#f07ae0", "#4fe0e8", "#e6e6ee", "#403a63", "#ff8f9b", "#94f0a8", "#ffe594", "#8cc8ff", "#f6a0ec", "#85eef2", "#ffffff"]

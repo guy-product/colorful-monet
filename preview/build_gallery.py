@@ -1,6 +1,6 @@
 """Gallery: every wmux theme plus the Colorful Monet palettes, each as a mock Claude Code session.
 
-Run: python build_gallery.py [themes folder]
+Run: py build_gallery.py [themes folder]   (or python3 build_gallery.py)
 With a folder of Ghostty-format .theme files (wmux keeps them in its install
 folder under resources/themes), every theme there is added next to the Neon ones.
 Writes gallery.html next to this file.
@@ -43,15 +43,21 @@ def lum(h):
     f = lambda c: c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
     return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
 
-def card(name, t, mine, soft=False):
+# The mod's own frame colors, from mod/colorful-monet/hooks/register.tsx. They
+# don't follow the terminal palette; the mod's default style is soft.
+FRAMES = {
+    "soft": {"dark": dict(diff="#94c99b", yaml="#7fc9c4", mag="#d79bd0", cyan="#7fc9c4", red="#e3797f", yel="#e8cf86"),
+             "light": dict(diff="#3f7a43", yaml="#2b7470", mag="#8d4a8e", cyan="#2b7470", red="#b0413e", yel="#8a6514")},
+    "neon": {"dark": dict(diff="#39ff14", yaml="#00f0ff", mag="#ff2bd6", cyan="#00f0ff", red="#ff3b5c", yel="#ffe600"),
+             "light": dict(diff="#0a8000", yaml="#007b88", mag="#c2009c", cyan="#007b88", red="#d0103f", yel="#8f6800")},
+}
+
+def card(name, t, mine, style="soft"):
     P = t["palette"]; bg = t.get("background", "#000"); fg = t.get("foreground", "#fff")
     c = lambda i: P.get(i, fg)
     light = lum(bg) > 0.4
     # The mod draws darker frames when Claude Code runs a light theme.
-    F = (dict(diff="#0a8000", yaml="#007b88", mag="#c2009c", cyan="#007b88", red="#d0103f", yel="#8f6800") if light
-         else dict(diff="#39ff14", yaml="#00f0ff", mag="#ff2bd6", cyan="#00f0ff", red="#ff3b5c", yel="#ffe600"))
-    if soft:  # soft palettes: frames take the palette's own colors
-        F = dict(diff=c(2), yaml=c(6), mag=c(5), cyan=c(6), red=c(1), yel=c(3))
+    F = FRAMES[style]["light" if light else "dark"]
     sw = "".join(f'<i style="background:{c(i)}" title="{i}: {c(i)}"></i>' for i in range(16))
     e = html.escape
     tag = ('<b class="mine">' + (mine if isinstance(mine, str) else 'claude-colors') + '</b>') if mine else ""
@@ -74,7 +80,7 @@ def card(name, t, mine, soft=False):
 <div class="band"><span style="color:{F['mag']}">&gt;&gt; Claude is waiting on you</span> <span style="color:{F['cyan']}">: answer the question above</span> <span style="color:{F['yel']}">&lt;&lt;</span></div>
 </section>'''
 
-cards = [card(n, t, True) for n, t in ours()]
+cards = [card(n, t, True, "neon" if "Neon" in n else "soft") for n, t in ours()]
 for f in (sorted(THEMES.glob("*.theme")) if THEMES else []):
     cards.append(card(f.stem, parse(f.read_text(encoding="utf-8")), False))
 
@@ -95,7 +101,7 @@ code{{font:inherit}} p{{margin:8px 0}}
 .q{{border:1.5px solid;border-radius:8px;padding:6px 10px;font-weight:700;margin-top:10px}} .band{{margin-top:12px;font-weight:700}}
 </style></head><body>
 <h1>Terminal color schemes</h1>
-<p class="lead">{len(cards)} schemes, each drawing the same mock Claude session. The text uses the scheme's own colors; the frames are Colorful Monet's colors. Demo data only. Other themes are shown for comparison and belong to their authors.</p>
+<p class="lead">{len(cards)} schemes, each drawing the same mock Claude session. The text uses the scheme's own colors; the frames are Colorful Monet's colors: its default soft style, or its neon style on the Neon palettes. Demo data only. Other themes are shown for comparison and belong to their authors.</p>
 <div class="grid">{"".join(cards)}</div></body></html>'''
 (HERE / "gallery.html").write_text(page, encoding="utf-8", newline="\n")
 print("wrote gallery.html with", len(cards), "schemes")

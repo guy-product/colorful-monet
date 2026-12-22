@@ -3,7 +3,7 @@
 ## wmux
 
 1. Back up `~/.wmux/config.toml`
-2. Paste [`wmux-config.toml`](wmux-config.toml) at the end of it: all twelve palettes
+2. Paste [`wmux-config.toml`](wmux-config.toml) at the end of it: all 13 palettes
 3. Run `wmux reload-config`
 
 Rouen Cathedral is the default. Switch a pane with `wmux set-color-scheme "Haystacks"`, or change `default =` for every new pane.

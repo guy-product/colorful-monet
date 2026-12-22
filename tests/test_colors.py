@@ -3,7 +3,7 @@
 Run from the repo root: py -B tests/test_colors.py   (or python3 -B; stdlib only)
 Works on a copy in a temp folder with its own home folder.
 """
-import json, os, re, shutil, subprocess, sys, tempfile, tomllib, unittest
+import json, os, re, shutil, struct, subprocess, sys, tempfile, tomllib, unittest, zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +18,31 @@ def read(rel, root=ROOT):
 def run(*cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
                           stdin=subprocess.DEVNULL, **kw)
+
+
+def png_column(path, x):
+    """The color of every pixel in column x of an 8-bit RGB picture, top to bottom."""
+    data, pos, idat = path.read_bytes(), 8, b""
+    while pos < len(data):
+        size, kind = struct.unpack(">I4s", data[pos:pos + 8])
+        body = data[pos + 8:pos + 8 + size]
+        if kind == b"IHDR":
+            width, height, depth, color, _, _, interlace = struct.unpack(">IIBBBBB", body)
+            assert (depth, color, interlace) == (8, 2, 0), path
+        elif kind == b"IDAT":
+            idat += body
+        pos += size + 12
+    raw, end, above, out = zlib.decompress(idat), (x + 1) * 3, bytes((x + 1) * 3), []
+    for y in range(height):
+        start = y * (width * 3 + 1)
+        how, line = raw[start], bytearray(raw[start + 1:start + 1 + end])
+        for i in range(end):
+            a, b, c = (line[i - 3], above[i], above[i - 3]) if i > 2 else (0, above[i], 0)
+            p = a + b - c
+            line[i] = (line[i] + (0, a, b, (a + b) // 2, min((a, b, c), key=lambda v: abs(p - v)))[how]) & 255
+        above = line
+        out.append("#" + line[-3:].hex())
+    return out
 
 
 class Copy(unittest.TestCase):
@@ -81,6 +106,15 @@ class Pages(Copy):
 
     def test_gallery_page(self):
         self.check_frames(self.cards(read("preview/gallery.html")))
+
+    def test_readme_pictures_show_the_page_colors(self):
+        cards = self.cards(read("monet/monet.html"))
+        pictures = re.findall(r"!\[([^\]]+)\]\((docs/images/[^)]+)\)", read("README.md"))
+        self.assertTrue(pictures)
+        for name, rel in pictures:
+            column = png_column(ROOT / rel, 850)  # right of the text, so only the frames count
+            self.assertEqual(column[0], re.search(r"background:(#\w+)", cards[name])[1], name)
+            self.assertEqual(set(re.findall(r"border-color:(#\w+)", cards[name])) - set(column), set(), name)
 
 
 class Guides(unittest.TestCase):
@@ -182,6 +216,14 @@ class MacInstaller(Copy):
                     self.assertEqual(f"{name} has theme or color lines" in out, warns, out)
                     self.assertEqual((folder / name).read_text(), line + "\n")
                     self.assertEqual([p.name for p in folder.glob("*.bak")], [])
+
+
+class Scripts(unittest.TestCase):
+    @unittest.skipUnless((ROOT / ".git").exists() and shutil.which("git"), "needs a git clone")
+    def test_shell_scripts_are_executable_in_git(self):
+        out = run("git", "-C", str(ROOT), "ls-files", "-s", "--", "*.sh").stdout.splitlines()
+        self.assertTrue(out)
+        self.assertEqual([line for line in out if not line.startswith("100755 ")], [])
 
 
 class PowerShell(unittest.TestCase):

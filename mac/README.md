@@ -18,7 +18,8 @@ The light ones (`giverny`, `woman-with-a-parasol`, `neon-light`) set Claude Code
 ## What it changes
 
 - `~/.config/ghostty/themes/<name>`: the theme file, made from `../palette.json`.
-- `~/.config/ghostty/config`: sets `theme = <name>`. Old `palette =` lines are commented out with a `colorful-monet` marker, not deleted.
+- `~/.config/ghostty/config`: sets `theme = <name>`. Old `palette`, `background`, `foreground`, `cursor-color`, `selection-background` and `selection-foreground` lines are commented out with a `colorful-monet` marker, not deleted, because they would override the theme.
+- `~/Library/Application Support/com.mitchellh.ghostty/` (`config.ghostty` or `config`): never changed. Ghostty loads it last, so if it has a theme or color line, the installer warns and lists the lines to remove by hand.
 - `~/.claude/settings.json`: `"theme": "dark-ansi"`, or `"light-ansi"` for the light palettes.
 - `~/.config/cmux/cmux.json`: `app.globalFontMagnification` 130, only if missing.
 - `~/.zshrc`: one marked block (`# >>> colorful-monet >>>`) with `CLICOLOR`, `LSCOLORS`, a colored prompt and brew's zsh-autosuggestions and zsh-syntax-highlighting if installed, in the chosen palette's colors. The block is added once: to switch palettes, delete it first.
@@ -39,4 +40,4 @@ For `~/.zshrc` you can also delete the block between the `colorful-monet` marker
 
 ## The mod
 
-The mod in `../mod/colorful-monet` is separate. Install it with `claude --plugin-dir ../mod/colorful-monet`, or from the marketplace.
+The mod in `../mod/colorful-monet` is separate. Install it with `claude plugin install colorful-monet --marketplace guyproductmanagement-lab/colorful-monet`. To try this copy for one session, from the repo root: `claude --plugin-dir mod/colorful-monet`.

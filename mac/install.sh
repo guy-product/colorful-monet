@@ -32,6 +32,10 @@ THEME_SRC="$SCRIPT_DIR/ghostty/$THEME_NAME"
 GHOSTTY_DIR="$HOME/.config/ghostty"
 GHOSTTY_CONFIG="$GHOSTTY_DIR/config"
 GHOSTTY_THEMES="$GHOSTTY_DIR/themes"
+# Ghostty on macOS loads these after the config above, so their lines win.
+GHOSTTY_MAC_DIR="$HOME/Library/Application Support/com.mitchellh.ghostty"
+# The settings the theme file sets; the same line in a config overrides the theme.
+COLOR_KEYS="palette|background|foreground|cursor-color|selection-background|selection-foreground"
 CLAUDE_SETTINGS="$HOME/.claude/settings.json"
 CMUX_CONFIG="$HOME/.config/cmux/cmux.json"
 ZSHRC="$HOME/.zshrc"
@@ -67,20 +71,20 @@ else
   say "  copied: $GHOSTTY_THEMES/$THEME_NAME"
 fi
 
-# 2. Ghostty config: theme line, old palette lines commented out --------------
+# 2. Ghostty config: theme line, old color lines commented out ----------------
 say "Ghostty config"
 mkdir -p "$GHOSTTY_DIR"
 [ -f "$GHOSTTY_CONFIG" ] || : > "$GHOSTTY_CONFIG"
 TMP_CFG=$(mktemp "${TMPDIR:-/tmp}/colorful-monet-ghostty.XXXXXX")
-awk -v theme="$THEME_NAME" '
+awk -v theme="$THEME_NAME" -v color="^[[:space:]]*($COLOR_KEYS)[[:space:]]*=" '
   BEGIN { done = 0 }
   /^[[:space:]]*theme[[:space:]]*=/ {
     if (!done) { print "theme = " theme; done = 1 }
     else { print "# colorful-monet: replaced by the theme line above: " $0 }
     next
   }
-  /^[[:space:]]*palette[[:space:]]*=/ {
-    print "# colorful-monet: commented out so the theme palette wins: " $0
+  $0 ~ color {
+    print "# colorful-monet: commented out so the theme colors win: " $0
     next
   }
   { print }
@@ -93,8 +97,14 @@ else
   backup "$GHOSTTY_CONFIG"
   cat "$TMP_CFG" > "$GHOSTTY_CONFIG"
   rm -f "$TMP_CFG"
-  say "  set: theme = $THEME_NAME (old palette lines commented out, marked colorful-monet)"
+  say "  set: theme = $THEME_NAME (old color lines commented out, marked colorful-monet)"
 fi
+for f in "$GHOSTTY_MAC_DIR/config.ghostty" "$GHOSTTY_MAC_DIR/config"; do
+  if [ -f "$f" ] && grep -Eq "^[[:space:]]*(theme|$COLOR_KEYS)[[:space:]]*=" "$f"; then
+    say "  warning: $f has theme or color lines. Ghostty loads it last, so they override $THEME_NAME. Not changed; remove these lines by hand:"
+    grep -E "^[[:space:]]*(theme|$COLOR_KEYS)[[:space:]]*=" "$f" | sed 's/^/    /'
+  fi
+done
 
 # 3. Claude Code settings: "theme": "dark-ansi" (light-ansi for the light palettes) ------
 say "Claude Code settings"
@@ -112,7 +122,7 @@ PY
     backup "$CLAUDE_SETTINGS"
     if python3 - "$CLAUDE_SETTINGS" "$CLAUDE_THEME" 2>/dev/null <<'PY'
 import json, os, sys
-path = sys.argv[1]
+path = os.path.realpath(sys.argv[1])  # write through a symlink, don't replace it
 data = {}
 if os.path.exists(path) and os.path.getsize(path) > 0:
     with open(path) as f:
@@ -156,7 +166,7 @@ PY
     backup "$CMUX_CONFIG"
     if python3 - "$CMUX_CONFIG" 2>/dev/null <<'PY'
 import json, os, sys
-path = sys.argv[1]
+path = os.path.realpath(sys.argv[1])  # write through a symlink, don't replace it
 data = {}
 if os.path.exists(path) and os.path.getsize(path) > 0:
     with open(path) as f:

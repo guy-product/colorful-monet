@@ -14,11 +14,15 @@ if (Get-Module -ListAvailable PSReadLine) {
         Type               = "$e[38;2;163;220;215m"     # light cyan, slot 14
         Member             = "$e[38;2;178;220;181m"     # light green, slot 10
         Comment            = "$e[38;2;130;174;224m"     # blue, slot 4
-        InlinePrediction   = "$e[38;2;111;138;144m"
         Selection          = "$e[48;2;47;74;82m"         # slot 8
+    }
+    # Inline predictions came with PSReadLine 2.1; Windows PowerShell 5.1 ships 2.0.0.
+    if ((Get-Command Set-PSReadLineOption).Version -ge [version]'2.1.0') {
+        Set-PSReadLineOption -Colors @{ InlinePrediction = "$e[38;2;111;138;144m" }
     }
 }
 function prompt {
-    $p = $PWD.Path.Replace($HOME, '~')
+    $e = [char]27
+    $p = $PWD.Path -creplace "^$([regex]::Escape($HOME))(?=[\\/]|$)", '~'
     "$e[1;38;2;215;155;208m$([char]0x276F) $e[1;38;2;127;201;196m$p$e[0m$e[38;2;232;207;134m >$e[0m "
 }

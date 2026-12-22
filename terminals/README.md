@@ -1,6 +1,6 @@
 # Colorful Monet for any terminal
 
-All files here come from `../palette.json`. Rebuild them with `py -I build.py` (or `python3 -I build.py`).
+All files here come from `../palette.json`. Rebuild them with `py -I build.py` (or `python3 -I build.py`), which also rebuilds `../mac/ghostty` and `../windows/wmux-config.toml`.
 
 Thirteen palettes. Rouen Cathedral is the default.
 

@@ -40,4 +40,4 @@ For `~/.zshrc` you can also delete the block between the `colorful-monet` marker
 
 ## The mod
 
-The mod in `../mod/colorful-monet` is separate. Install it with `claude plugin install colorful-monet --marketplace guyproductmanagement-lab/colorful-monet`. To try this copy for one session, from the repo root: `claude --plugin-dir mod/colorful-monet`.
+The mod in `../mod/colorful-monet` is separate. Install it with `claude plugin install colorful-monet --marketplace guy-product/colorful-monet`. To try this copy for one session, from the repo root: `claude --plugin-dir mod/colorful-monet`.

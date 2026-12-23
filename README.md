@@ -27,7 +27,7 @@ All 13 side by side: open `monet/monet.html`.
 Needs Claude Code 2.1.341 or later.
 
 ```bash
-claude plugin install colorful-monet --marketplace guyproductmanagement-lab/colorful-monet
+claude plugin install colorful-monet --marketplace guy-product/colorful-monet
 ```
 
 If a session is already open, run `/reload-plugins` in it. The frames are soft by default; for neon, set `colorful-monet.style` to `neon` in `/config`.
@@ -44,7 +44,7 @@ The mod works with any terminal colors. For the full look, set a palette in your
 - wmux on Windows: [windows/README.md](windows/README.md)
 - Windows Terminal, iTerm2, VS Code, kitty, Alacritty: [terminals/README.md](terminals/README.md)
 
-Your terminal isn't here? [Open an issue](https://github.com/guyproductmanagement-lab/colorful-monet/issues) and I'll add it, or ask Claude: "set up my terminal with the Rouen Cathedral palette from colorful-monet's palette.json".
+Your terminal isn't here? [Open an issue](https://github.com/guy-product/colorful-monet/issues) and I'll add it, or ask Claude: "set up my terminal with the Rouen Cathedral palette from colorful-monet's palette.json".
 
 ## More
 

@@ -60,7 +60,7 @@ def card(name, t, mine, style="soft"):
     F = FRAMES[style]["light" if light else "dark"]
     sw = "".join(f'<i style="background:{c(i)}" title="{i}: {c(i)}"></i>' for i in range(16))
     e = html.escape
-    tag = ('<b class="mine">' + (mine if isinstance(mine, str) else 'claude-colors') + '</b>') if mine else ""
+    tag = ('<b class="mine">' + (mine if isinstance(mine, str) else 'colorful-monet') + '</b>') if mine else ""
     return f'''<section class="card" style="background:{bg};color:{fg}">
 <h2>{e(name)} {tag}<small>{'light' if light else 'dark'} · {bg}</small></h2>
 <div class="sw">{sw}</div>
@@ -77,7 +77,7 @@ def card(name, t, mine, style="soft"):
 <p>Files like <code style="color:{c(6)}">palette.json</code>, counts like <code style="color:{c(3)}">18</code>.</p>
 <div class="q" style="border-color:{F['mag']};color:{F['mag']}"><span>? QUESTION FOR YOU</span> <span style="color:{F['cyan']}">1 question</span></div>
 <div class="q" style="border-color:{F['red']};color:{F['red']}"><span>! NEEDS YOUR OK</span> <span style="color:{F['yel']}">Bash</span></div>
-<div class="band"><span style="color:{F['mag']}">&gt;&gt; Claude is waiting on you</span> <span style="color:{F['cyan']}">: answer the question above</span> <span style="color:{F['yel']}">&lt;&lt;</span></div>
+<div class="band"><span style="color:{F['mag']}">&gt;&gt; </span><span style="color:{F['cyan']}">Claude is waiting on you</span><span style="color:{F['yel']};font-weight:400"> : answer the question above </span><span style="color:{F['mag']}">&lt;&lt;</span></div>
 </section>'''
 
 cards = [card(n, t, True, "neon" if "Neon" in n else "soft") for n, t in ours()]

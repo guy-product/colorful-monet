@@ -1,5 +1,6 @@
 {
   "name": "colorful-monet",
   "owner": { "name": "colorful-monet" },
+  "metadata": { "description": "Colorful Monet: soft Monet or neon colors for Claude Code's questions, permission asks, code blocks and replies" },
   "plugins": [{ "name": "colorful-monet", "source": "./mod/colorful-monet", "description": "Soft Monet (or neon) colors for questions, permission asks, a waiting band, code blocks and replies" }]
 }

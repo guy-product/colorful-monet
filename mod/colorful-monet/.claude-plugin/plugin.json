@@ -2,6 +2,7 @@
   "name": "colorful-monet",
   "version": "0.2.1",
   "description": "Soft Monet colors (or neon) for question and permission frames, a waiting band, code blocks and a colorful reply style",
+  "author": { "name": "guy-product" },
   "license": "MIT",
   "types": "./types/index.d.ts",
   "userConfig": {

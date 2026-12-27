@@ -198,7 +198,7 @@ zsh_block() {
   cat <<'ZSH'
 
 # >>> colorful-monet >>>
-# Added by claude-colors/mac/install.sh. Remove this block to undo.
+# Added by colorful-monet (mac/install.sh). Remove this block to undo.
 export CLICOLOR=1
 # dirs bold cyan, links magenta, executables bold green
 export LSCOLORS=GxFxcxdxCxegedabagacad

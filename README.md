@@ -22,17 +22,15 @@ Makes Claude Code colorful, so it's not all grey and you never miss a question C
 
 All 13 side by side: open `monet/monet.html`.
 
-## Try it (1 minute)
-
-Needs Claude Code 2.1.341 or later.
+## Try it
 
 ```bash
 claude plugin install colorful-monet --marketplace guy-product/colorful-monet
 ```
 
-If a session is already open, run `/reload-plugins` in it. The frames are soft by default; for neon, set `colorful-monet.style` to `neon` in `/config`.
-
 ## Pick your palette
+
+Needs Claude Code 2.1.341 or later; in a session that is already open, run `/reload-plugins`. The frames are soft by default; for neon, set `colorful-monet.style` to `neon` in `/config`.
 
 The mod works with any terminal colors. For the full look, set a palette in your terminal and pick "Dark mode (ANSI colors only)" in Claude Code's `/config` ("Light mode (ANSI colors only)" with a light one).
 

@@ -2,13 +2,13 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Makes Claude Code colorful, so it's not all grey and you never miss a question Claude is waiting on. A homage to Claude Monet: the palettes are named after his paintings.
+Makes Claude Code colorful, so it's not all grey and a question Claude is waiting on stands out. The soft palettes are named after Claude Monet's paintings.
 
 - Questions Claude asks you get a frame, and a band above your prompt says it's waiting on you
 - Permission prompts get a red "NEEDS YOUR OK" frame with the tool's name
-- Code blocks get a frame by kind: diff, yaml, ini, json, sql and shell each have their own color
-- Replies come out colorful: status as green and red diffs, facts as yaml, options as ini
-- 13 palettes, soft or neon, dark or light, for Windows and Mac in any terminal
+- Code blocks get a frame colored by kind, such as diff, yaml, json, sql and shell
+- Claude's replies come out colorful, with status as green and red diffs, facts as yaml and options as ini
+- It has 13 palettes, soft or neon, dark or light, for Windows and Mac
 
 ## See it
 
